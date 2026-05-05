@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momen Merenung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nature: {
+                            light: '#81C784',
+                            DEFAULT: '#388E3C',
+                            dark: '#1B5E20',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .bg-gradient-nature {
+                background: linear-gradient(135deg, #81C784 0%, #388E3C 100%);
+            }
+            .text-shadow {
+                text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-nature flex items-center justify-center p-4 overflow-hidden font-sans">
+
+    <!-- Container Utama -->
+    <div id="mainCard" class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-12 max-w-lg w-full text-center relative transition-all duration-500 ease-in-out transform hover:scale-[1.01] border-4 border-nature-light/30">
+        
+        <!-- Sticker Hiasan -->
+        <div class="absolute -top-6 -left-6 text-6xl animate-bounce delay-1000 opacity-80">🍃</div>
+        <div class="absolute -bottom-4 -right-4 text-5xl animate-pulse opacity-80">🧘</div>
+        <div class="absolute top-1/2 -right-8 text-4xl opacity-60 rotate-12">🌱</div>
+        <div class="absolute top-1/3 -left-8 text-4xl opacity-60 -rotate-12">🕊️</div>
+
+        <!-- Icon Utama -->
+        <div class="text-7xl md:text-8xl mb-6 text-nature">
+            <i class="fa fa-heartbeat"></i>
+            <!-- Atau bisa ganti dengan <i class="fa fa-leaf"></i> -->
+        </div>
+
+        <!-- Judul -->
+        <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-nature-dark mb-4 text-shadow">
+            Waktunya Merenung
+        </h1>
+
+        <!-- Pertanyaan -->
+        <p id="questionText" class="text-gray-600 text-lg md:text-xl mb-10 leading-relaxed">
+            Apakah kamu siap untuk menenangkan pikiran dan mensyukuri hari ini?
+        </p>
+
+        <!-- Area Tombol -->
+        <div id="buttonContainer" class="flex justify-center gap-6 items-center relative min-h-[50px]">
+            <button id="btnYes" class="px-8 py-3 bg-nature hover:bg-nature-dark text-white font-bold rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-nature-light/50">
+                MAU
+            </button>
+            <button id="btnNo" class="px-8 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-full shadow-md transition-all duration-200 focus:outline-none relative">
+                TIDAK
+            </button>
+        </div>
+
+        <!-- Pesan Positif (Awalnya Sembunyi) -->
+        <div id="messageBox" class="mt-8 p-6 bg-green-50 rounded-2xl border border-nature-light/30 hidden opacity-0 transition-all duration-500">
+            <p class="text-nature-dark font-semibold text-base md:text-lg leading-relaxed">
+                "Dengan merenung, kita menemukan ketenangan. Setiap napas adalah anugerah, setiap detik adalah kesempatan baru untuk menjadi lebih baik. Terima kasih telah meluangkan waktu untuk hati dan pikiranmu. 🌿✨"
+            </p>
+            <div class="mt-4 text-2xl text-nature">
+                <i class="fa fa-check-circle"></i> Semangat selalu!
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const messageBox = document.getElementById('messageBox');
+        const questionText = document.getElementById('questionText');
+        const mainCard = document.getElementById('mainCard');
+
+        // Pesan positif acak
+        const messages = [
+            "Dengan merenung, kita menemukan ketenangan. Setiap napas adalah anugerah, setiap detik adalah kesempatan baru untuk menjadi lebih baik. Terima kasih telah meluangkan waktu untuk hati dan pikiranmu. 🌿✨",
+            "Ketenangan batin dimulai ketika kita berhenti sejenak dan mendengarkan suara hati. Bersyukur adalah kunci bahagia. 🕊️💚",
+            "Dunia berjalan cepat, tapi hatimu butuh jeda. Nikmati prosesnya, syukuri apa yang ada, dan percaya bahwa esok akan lebih indah. 🍃🙏"
+        ];
+
+        // Event klik TOMBOL MAU
+        btnYes.addEventListener('click', () => {
+            // Ganti teks pertanyaan
+            questionText.textContent = "Alhamdulillah, pilihan yang tepat!";
+            questionText.classList.add('text-nature', 'font-semibold');
+
+            // Sembunyikan tombol
+            document.getElementById('buttonContainer').classList.add('hidden');
+
+            // Tampilkan pesan acak
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            messageBox.querySelector('p').textContent = randomMsg;
+            
+            // Tampilkan kotak pesan dengan animasi
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('opacity-100');
+            }, 100);
+
+            // Efek visual card
+            mainCard.classList.add('border-nature');
+        });
+
+        // Event klik TOMBOL TIDAK (Lari kemana-mana)
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Hitung batas area aman agar tombol tidak keluar layar
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = btnNo.offsetWidth;
+            const btnHeight = btnNo.offsetHeight;
+
+            // Posisi acak (random)
+            const randomX = Math.floor(Math.random() * (windowWidth - btnWidth - 100)) + 50;
+            const randomY = Math.floor(Math.random() * (windowHeight - btnHeight - 100)) + 50;
+
+            // Terapkan posisi baru
+            btnNo.style.position = "absolute";
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+        });
+    </script>
+</body>
+</html>
